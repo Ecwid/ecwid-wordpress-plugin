@@ -5,7 +5,7 @@ Plugin URI: http://www.ecwid.com?partner=wporg
 Description: Ecwid by Lightspeed is a full-featured shopping cart. It can be easily integrated with any Wordpress blog and takes less than 5 minutes to set up.
 Text Domain: ecwid-shopping-cart
 Author: Ecwid Ecommerce
-Version: 7.0.10
+Version: 7.0.11
 Author URI: https://go.lightspeedhq.com/ecwid-site
 License: GPLv2 or later
 */
@@ -2487,10 +2487,24 @@ function get_ecwid_store_id() {
 	return $store_id;
 }
 
+function ecwid_get_sync_nonce_action() {
+	return 'ecwid-sync-products';
+}
+
+function ecwid_sync_check_access() {
+	if ( ! current_user_can( Ecwid_Admin::get_capability() ) ) {
+		wp_die( esc_html__( 'Sorry, you are not allowed to access this page.' ), 403 );
+	}
+
+	$nonce = isset( $_REQUEST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ) : '';
+
+	if ( ! wp_verify_nonce( $nonce, ecwid_get_sync_nonce_action() ) ) {
+		wp_die( esc_html__( 'Sorry, you are not allowed to access this page.' ), 403 );
+	}
+}
+
 function ecwid_sync_products() {
-    if ( ! current_user_can( Ecwid_Admin::get_capability() ) ) {
-        die();
-    }
+	ecwid_sync_check_access();
 
 	set_time_limit(3600);
 	if (!defined('DOING_AJAX')) {
@@ -2522,6 +2536,8 @@ function ecwid_sync_progress_callback($status) {
 
 add_action('admin_post_ecwid_sync_sse', 'ecwid_sync_products_sse');
 function ecwid_sync_products_sse() {
+	ecwid_sync_check_access();
+
 	set_time_limit(0);
 
 	header("Content-Type: text/event-stream\n\n");
@@ -2587,6 +2603,8 @@ add_action('admin_post_ecwid_sync_reset', 'ecwid_sync_reset');
 
 function ecwid_sync_reset()
 {
+	ecwid_sync_check_access();
+
 	EcwidPlatform::set(Ecwid_Products_Sync_Status::OPTION_UPDATE_TIME, 0);
 	EcwidPlatform::set(Ecwid_Products_Sync_Status::OPTION_LAST_PRODUCT_UPDATE_TIME, 0);
 	EcwidPlatform::set(Ecwid_Products_Sync_Status::OPTION_LAST_PRODUCT_DELETE_TIME, 0);
@@ -2597,6 +2615,8 @@ function ecwid_sync_reset()
 
 add_action('admin_post_ecwid_sync_no_sse', 'ecwid_sync_products_no_sse');
 function ecwid_sync_products_no_sse() {
+	ecwid_sync_check_access();
+
 	$p = new Ecwid_Products();
 
 	$p->set_sync_progress_callback('ecwid_slow_sync_progress');

@@ -43,7 +43,8 @@ jQuery(document).ready(function() {
         }
 
         if( typeof $bar != 'undefined' ) {
-            $bar.text( new_text );
+            var $icon = $bar.children( '.ab-icon' ).detach();
+            $bar.text( new_text ).prepend( $icon );
         }
 
         if( $post_edit_links.length ) {

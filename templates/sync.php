@@ -21,9 +21,10 @@ jQuery('#sync-button').click(function() {
 });
 
 var updatedFrom = '<?php echo esc_js( $estimation['last_update'] ); ?>';
+var syncNonce = '<?php echo esc_js( wp_create_nonce( ecwid_get_sync_nonce_action() ) ); ?>';
 
 function do_no_sse_sync(mode, offset, limit, time) {
-	jQuery.getJSON('admin-post.php?action=ecwid_sync_no_sse&mode=' + mode + '&offset=' + offset + '&limit=' + limit + '&time=' + updatedFrom, {}, process_no_sse_sync);
+	jQuery.getJSON('admin-post.php?action=ecwid_sync_no_sse&mode=' + mode + '&offset=' + offset + '&limit=' + limit + '&time=' + updatedFrom + '&_wpnonce=' + syncNonce, {}, process_no_sse_sync);
 }
 
 function process_no_sse_sync(data) {
@@ -103,7 +104,7 @@ jQuery('#sync-button-slow').click(function() {
 	return false;
 });
 	jQuery('#sync-button_reset').click(function() {
-		location.href='admin-post.php?action=ecwid_sync_reset';
+		location.href='admin-post.php?action=ecwid_sync_reset&_wpnonce=' + syncNonce;
 		return false;
 	});
 });
