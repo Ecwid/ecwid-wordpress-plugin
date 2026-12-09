@@ -1,4 +1,8 @@
 == Changelog ==
+= 7.0.11 - Dec 9, 2026 =
+- **Plugin code improvements for better security. Ecwid ecommerce shopping cart plugin update recommended.**
+- Verified compatibility with WordPress 7.2.
+
 = 7.0.10 - Oct 1, 2026 =
 - Security improvements. Ecwid ecommerce shopping cart plugin update recommended.
 - Verified compatibility with WordPress 7.1.

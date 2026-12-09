@@ -4,8 +4,8 @@ Tags: ecommerce, e-commerce, storefront, shopping cart, online store
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 7.0.10
+Tested up to: 7.2
+Stable tag: 7.0.11
 
 Powerful, easy to use ecommerce shopping cart for WordPress. Sell on Facebook and Instagram. iPhone & Android apps. Superb support.
 
@@ -152,6 +152,10 @@ You can use Ecwid’s built-in import tools to copy your store products from any
 * [Ecwid Help Center](http://help.ecwid.com "Ecwid Help")
 
 == Changelog ==
+= 7.0.11 - Dec 9, 2026 =
+- **Plugin code improvements for better security. Ecwid ecommerce shopping cart plugin update recommended.**
+- Verified compatibility with WordPress 7.2.
+
 = 7.0.10 - Oct 1, 2026 =
 - Security improvements. Ecwid ecommerce shopping cart plugin update recommended.
 - Verified compatibility with WordPress 7.1.
